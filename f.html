@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>School Lost & Found</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  padding: 20px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+}
+
+button {
+  padding: 12px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s ease;
+}
+
+button:hover { transform: scale(1.02); }
+
+/* SCHOOL SELECTION */
+.school-btn {
+  width: 100%;
+  margin: 8px 0;
+  background: white;
+  display: flex;
+  align-items: center;
+  border: 2px solid black;
+}
+
+.school-btn img {
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+}
+
+/* BACK BUTTON */
+.back-btn {
+  background: white;
+  border: 2px solid black;
+  margin-bottom: 15px;
+  color: black;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  flex: 1;
+  font-weight: bold;
+  border: 2px solid black;
+  background: white;
+  color: black;
+  text-align: center;
+}
+
+.tab.active {
+  color: white;
+}
+
+/* SECTIONS */
+.section { display: none; }
+.section.active { display: block; }
+
+/* INPUTS */
+input[type="text"], textarea, input[type="email"], select {
+  width: 80%;
+  max-width: 500px;
+  padding: 10px;
+  margin-top: 10px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+}
+
+input[type="file"] { margin-top: 12px; width: auto; }
+
+/* BUTTON ROWS */
+.button-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* CARDS */
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.card {
+  background: #eef2f5;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: default;
+}
+
+.card img {
+  width: 100%;
+  max-height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.card img:hover { transform: scale(1.1); }
+
+/* SEARCH BAR */
+.search-bar {
+  width: 80%;
+  max-width: 500px;
+  padding: 10px;
+  margin: 15px auto;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+}
+
+/* FULLSCREEN IMAGE OVERLAY */
+#imageOverlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+#imageOverlay img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.5);
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- SCHOOL SELECTION -->
+<div class="container" id="schoolSelect">
+  <h1>Select a School</h1>
+  <input type="text" class="search-bar" placeholder="Search for a school..." onkeyup="filterSchools()">
+  <button class="school-btn" onclick="openSchool('Williamsville East High School')">
+    <img src="east.png" alt="Williamsville East Logo"> Williamsville East High School
+  </button>
+  <button class="school-btn" onclick="openSchool('Williamsville North High School')">
+    <img src="north.png" alt="Williamsville North Logo"> Williamsville North High School
+  </button>
+  <button class="school-btn" onclick="openSchool('Williamsville South High School')">
+    <img src="south.png" alt="Williamsville South Logo"> Williamsville South High School
+  </button>
+  <button class="school-btn" onclick="openSchool('Transit Middle School')">
+    <img src="transit.png" alt="Transit Middle Logo"> Transit Middle School
+  </button>
+  <button class="school-btn" onclick="openSchool('Mill Middle School')">
+    <img src="mill.png" alt="Mill Middle Logo"> Mill Middle School
+  </button>
+  <button class="school-btn" onclick="openSchool('Heim Middle School')">
+    <img src="heim-middle.png" alt="Heim Middle Logo"> Heim Middle School
+  </button>
+  <button class="school-btn" onclick="openSchool('Casey Middle School')">
+    <img src="casey.png" alt="Casey Middle Logo"> Casey Middle School
+  </button>
+  <button class="school-btn" onclick="openSchool('Country Parkway Elementary School')">
+    <img src="country-parkway.png" alt="Country Parkway Logo"> Country Parkway Elementary School
+  </button>
+  <button class="school-btn" onclick="openSchool('Dodge Elementary School')">
+    <img src="dodge.png" alt="Dodge Logo"> Dodge Elementary School
+  </button>
+  <button class="school-btn" onclick="openSchool('Forest Elementary School')">
+    <img src="forest.png" alt="Forest Logo"> Forest Elementary School
+  </button>
+  <button class="school-btn" onclick="openSchool('Maple East Elementary School')">
+    <img src="maple-east.png" alt="Maple East Logo"> Maple East Elementary School
+  </button>
+  <button class="school-btn" onclick="openSchool('Maple West Elementary School')">
+    <img src="maple-west.png" alt="Maple West Logo"> Maple West Elementary School
+  </button>
+  <button class="school-btn" onclick="openSchool('Heim Elementary School')">
+    <img src="heim-elementary.png" alt="Heim Elementary Logo"> Heim Elementary School
+  </button>
+</div>
+
+<!-- LOST & FOUND PAGE -->
+<div class="container" id="lostFound" style="display:none;">
+  <button class="back-btn" onclick="goBack()">← Back to School Selection</button>
+  <div id="schoolLogoContainer" style="text-align:center; margin-bottom:15px;">
+    <img id="schoolLogo" src="" alt="School Logo" style="width:60px; height:60px; display:none; border-radius:12px;">
+  </div>
+  <h1 id="schoolTitle"></h1>
+
+  <div class="tabs">
+    <button class="tab active" onclick="openTab('submit', event)">Submit Lost Item</button>
+    <button class="tab" onclick="openTab('found', event)">Found Items</button>
+    <button class="tab" onclick="openAdminTab()">Admin Portal</button>
+  </div>
+
+  <div class="section active" id="submit">
+    <input type="text" id="lostName" placeholder="Item name">
+    <textarea id="lostDesc" rows="3" placeholder="Description"></textarea>
+    <input type="file" id="lostImage">
+    <div class="button-row">
+      <button class="action" id="submitLostBtn" onclick="submitLost()">Submit</button>
+      <button class="danger" onclick="cancelClaim()">Cancel</button>
+    </div>
+  </div>
+
+  <div class="section" id="found">
+    <input type="text" class="search-bar" placeholder="Search found items..." onkeyup="filterFound()">
+    <div class="item-grid" id="foundList"></div>
+  </div>
+</div>
+
+<!-- CLAIM FORM -->
+<div class="container" id="claimForm" style="display:none;">
+  <h1>Claim Item</h1>
+  <input type="text" id="claimName" placeholder="Your Name">
+  <input type="text" id="claimGrade" placeholder="Grade">
+  <input type="email" id="claimEmail" placeholder="WITSmail">
+  <div class="button-row">
+    <button class="action" onclick="submitClaim()">Submit</button>
+    <button class="danger" onclick="cancelClaim()">Cancel</button>
+  </div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div class="container" id="adminPage" style="display:none;">
+  <button class="back-btn" onclick="backToLostFound()">← Back to Lost & Found</button>
+  <h1>Admin Portal</h1>
+
+  <h3>Pending Lost Items</h3>
+  <div id="pendingLost"></div>
+
+  <h3>Pending Claims</h3>
+  <div id="pendingClaims"></div>
+
+  <h3>Found Items</h3>
+  <input type="text" class="search-bar" placeholder="Search found items..." onkeyup="filterAdminFound()">
+  <div id="adminFoundList" class="item-grid"></div>
+</div>
+
+<!-- IMAGE OVERLAY -->
+<div id="imageOverlay" onclick="this.style.display='none'">
+  <img id="overlayImg" src="">
+</div>
+
+<script>
+// ------------------------
+// SCHOOL DATA
+// ------------------------
+const ADMIN_PASSWORD="8290";
+let pendingLost=[], foundItems=[], pendingClaims=[], currentClaimItem=null;
+let currentSchool="", currentColor="", currentLogo="";
+
+const schoolData = {
+  "Williamsville East High School": {color:"#ed1e25", logo:"east.png"},
+  "Williamsville North High School": {color:"#295236", logo:"north.png"},
+  "Williamsville South High School": {color:"#20366c", logo:"south.png"},
+  "Transit Middle School": {color:"#79242f", logo:"transit.png"},
+  "Mill Middle School": {color:"#264e99", logo:"mill.png"},
+  "Heim Middle School": {color:"#bf202f", logo:"heim-middle.png"},
+  "Casey Middle School": {color:"#00463c", logo:"casey.png"},
+  "Maple West Elementary School": {color:"#00984c", logo:"maple-west.png"},
+  "Maple East Elementary School": {color:"#27398b", logo:"maple-east.png"},
+  "Heim Elementary School": {color:"#ac1f24", logo:"heim-elementary.png"},
+  "Forest Elementary School": {color:"#231f20", logo:"forest.png"},
+  "Dodge Elementary School": {color:"#1e5732", logo:"dodge.png"},
+  "Country Parkway Elementary School": {color:"#4d286a", logo:"country-parkway.png"}
+};
+
+// ------------------------
+// SCHOOL SELECTION
+// ------------------------
+function filterSchools(){
+  const query=document.querySelector("#schoolSelect .search-bar").value.toLowerCase();
+  document.querySelectorAll("#schoolSelect .school-btn").forEach(btn=>{
+    btn.style.display=btn.innerText.toLowerCase().includes(query)?"flex":"none";
+  });
+}
+
+function openSchool(school){
+  currentSchool=school;
+  const data=schoolData[school];
+  currentColor=data.color;
+  currentLogo=data.logo;
+
+  document.getElementById("schoolSelect").style.display="none";
+  document.getElementById("lostFound").style.display="block";
+  document.getElementById("schoolTitle").innerText=school+" Lost & Found";
+
+  // set logo
+  const logoEl=document.getElementById("schoolLogo");
+  logoEl.src=currentLogo;
+  logoEl.style.display="block";
+
+  // tabs colors
+  updateTabColors();
+
+  // button colors
+  updateButtonColors();
+}
+
+// ------------------------
+// TABS
+// ------------------------
+function openTab(tab,event){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  if(event) event.target.classList.add("active");
+  document.getElementById(tab).classList.add("active");
+  updateTabColors();
+}
+
+function updateTabColors(){
+  document.querySelectorAll(".tab").forEach(tab=>{
+    if(tab.classList.contains("active")){
+      tab.style.background=currentColor;
+      tab.style.color="white";
+      tab.style.border="2px solid "+currentColor;
+    } else{
+      tab.style.background="white";
+      tab.style.color="black";
+      tab.style.border="2px solid black";
+    }
+  });
+}
+
+// ------------------------
+// BACK
+// ------------------------
+function goBack(){
+  document.getElementById("lostFound").style.display="none";
+  document.getElementById("schoolSelect").style.display="block";
+}
+
+function backToLostFound(){
+  document.getElementById("adminPage").style.display="none";
+  document.getElementById("lostFound").style.display="block";
+  renderFound();
+  updateButtonColors();
+}
+
+// ------------------------
+// SUBMIT LOST
+// ------------------------
+function submitLost(){
+  const name=document.getElementById("lostName").value.trim();
+  const desc=document.getElementById("lostDesc").value.trim();
+  const imgInput=document.getElementById("lostImage");
+
+  if(!name||!desc) return alert("Fill all fields");
+
+  const reader=new FileReader();
+  reader.onload=()=>{
+    pendingLost.push({name,desc,img:reader.result});
+    alert("Submitted for admin approval");
+    document.getElementById("lostName").value="";
+    document.getElementById("lostDesc").value="";
+    imgInput.value="";
+    renderAdminPage();
+  };
+  if(imgInput.files[0]) reader.readAsDataURL(imgInput.files[0]);
+  else reader.onload();
+}
+
+// ------------------------
+// RENDER FOUND
+// ------------------------
+function renderFound(){
+  const foundList=document.getElementById("foundList");
+  foundList.innerHTML=foundItems.map((i,idx)=>`
+    <div class="card">
+      ${i.img?`<img src="${i.img}" onclick="showOverlay('${i.img}')">`:""}
+      <h3>${i.name}</h3>
+      <p>${i.desc}</p>
+      <div class="button-row">
+        <button class="action" onclick="claimItem(${idx})">Claim</button>
+      </div>
+    </div>
+  `).join("");
+  updateButtonColors();
+}
+
+// ------------------------
+// FILTER FOUND
+// ------------------------
+function filterFound(){
+  const q=document.querySelector("#found .search-bar").value.toLowerCase();
+  document.querySelectorAll("#foundList .card").forEach(c=>{
+    c.style.display=c.querySelector("h3").innerText.toLowerCase().includes(q)?"block":"none";
+  });
+}
+
+// ------------------------
+// CLAIM ITEM
+// ------------------------
+function claimItem(idx){
+  currentClaimItem=foundItems[idx];
+  document.getElementById("lostFound").style.display="none";
+  document.getElementById("claimForm").style.display="block";
+  document.getElementById("claimName").value="";
+  document.getElementById("claimGrade").value="";
+  document.getElementById("claimEmail").value="";
+  updateButtonColors();
+}
+
+function submitClaim(){
+  const name=document.getElementById("claimName").value.trim();
+  const grade=document.getElementById("claimGrade").value.trim();
+  const email=document.getElementById("claimEmail").value.trim();
+  if(!name||!grade||!email) return alert("Fill all fields");
+  pendingClaims.push({...currentClaimItem, studentName:name, grade, email});
+  alert("Claim submitted for admin approval");
+  document.getElementById("claimForm").style.display="none";
+  document.getElementById("lostFound").style.display="block";
+  currentClaimItem=null;
+  renderAdminPage();
+}
+
+function cancelClaim(){
+  document.getElementById("claimForm").style.display="none";
+  document.getElementById("lostFound").style.display="block";
+  currentClaimItem=null;
+}
+
+// ------------------------
+// ADMIN PORTAL
+// ------------------------
+function openAdminTab(){
+  let pass=prompt("Enter admin password:");
+  if(pass!==ADMIN_PASSWORD) return alert("Wrong password");
+  document.getElementById("lostFound").style.display="none";
+  document.getElementById("adminPage").style.display="block";
+  renderAdminPage();
+}
+
+function renderAdminPage(){
+  // Pending Lost
+  const pendingLostEl=document.getElementById("pendingLost");
+  pendingLostEl.innerHTML=pendingLost.map((item,i)=>`
+    <div class="card" style="margin-bottom:10px;">
+      <strong>${item.name}</strong>
+      <div class="button-row">
+        <button class="action" onclick="approveLost(${i})">Approve</button>
+        <button class="danger" onclick="rejectLost(${i})">Reject</button>
+      </div>
+    </div>
+  `).join("");
+
+  // Pending Claims
+  const pendingClaimsEl=document.getElementById("pendingClaims");
+  pendingClaimsEl.innerHTML=pendingClaims.map((item,i)=>`
+    <div class="card" style="margin-bottom:10px;">
+      Claim for <strong>${item.name}</strong> by ${item.studentName}, Grade: ${item.grade}, Email: ${item.email}
+      <div class="button-row">
+        <button class="action" onclick="approveClaim(${i})">Approve</button>
+        <button class="danger" onclick="rejectClaim(${i})">Reject</button>
+      </div>
+    </div>
+  `).join("");
+
+  // Found Items
+  const adminFoundEl=document.getElementById("adminFoundList");
+  adminFoundEl.innerHTML=foundItems.map((i,idx)=>`
+    <div class="card">
+      ${i.img?`<img src="${i.img}" onclick="showOverlay('${i.img}')">`:""}
+      <h3>${i.name}</h3>
+      <p>${i.desc}</p>
+      <div class="button-row">
+        <button class="danger" onclick="removeItem(${idx})">Remove</button>
+      </div>
+    </div>
+  `).join("");
+  updateButtonColors();
+}
+
+// ------------------------
+// ADMIN FUNCTIONS
+// ------------------------
+function approveLost(i){ foundItems.push(pendingLost[i]); pendingLost.splice(i,1); renderAdminPage(); renderFound(); }
+function rejectLost(i){ pendingLost.splice(i,1); renderAdminPage(); }
+function approveClaim(i){ foundItems = foundItems.filter(it=>it.name!==pendingClaims[i].name); pendingClaims.splice(i,1); renderAdminPage(); renderFound(); }
+function rejectClaim(i){ pendingClaims.splice(i,1); renderAdminPage(); }
+function removeItem(i){ foundItems.splice(i,1); renderAdminPage(); renderFound(); }
+
+// ------------------------
+// FILTER ADMIN
+// ------------------------
+function filterAdminFound(){
+  const q=document.querySelector("#adminPage .search-bar").value.toLowerCase();
+  document.querySelectorAll("#adminFoundList .card").forEach(c=>{
+    c.style.display=c.querySelector("h3").innerText.toLowerCase().includes(q)?"block":"none";
+  });
+}
+
+// ------------------------
+// IMAGE OVERLAY
+// ------------------------
+function showOverlay(src){
+  const overlay=document.getElementById("imageOverlay");
+  const img=document.getElementById("overlayImg");
+  img.src=src;
+  overlay.style.display="flex";
+}
+
+// ------------------------
+// BUTTON COLOR UPDATE
+// ------------------------
+function updateButtonColors(){
+  const positive=document.querySelectorAll(".action");
+  positive.forEach(b=>{
+    b.style.border="2px solid "+currentColor;
+    b.style.color=currentColor;
+    b.style.background="white";
+    b.style.flex="1";
+  });
+  const negative=document.querySelectorAll(".danger");
+  negative.forEach(b=>{
+    b.style.border="none";
+    b.style.background=currentColor;
+    b.style.color="white";
+    b.style.flex="1";
+  });
+}
+</script>
+</body>
+</html>
+
